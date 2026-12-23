@@ -1,11 +1,9 @@
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { Bar } from "./components/Bar";
-import { Footer } from "./components/Frame";
-import { CaseStudy } from "./pages/CaseStudy";
+import { CreativeLab } from "./pages/CreativeLab";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
-import { OfferPage } from "./pages/OfferPage";
 
 /** Goes to the #section in the URL, or to the top of a new page. */
 function Scroll() {
@@ -29,20 +27,22 @@ function Scroll() {
   return null;
 }
 
+/** Old links to /content?series=… and /work still open the right collection. */
+function ToVideos() {
+  const { search } = useLocation();
+  return <Navigate to={`/${search}#work`} replace />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/work" element={<Navigate to="/#work" replace />} />
-        <Route path="/content" element={<Navigate to="/#work" replace />} />
-        <Route path="/book" element={<Navigate to="/#book" replace />} />
-        <Route path="/offers" element={<Navigate to="/#offers" replace />} />
-        <Route path="/work/:slug" element={<CaseStudy />} />
-        <Route path="/offers/:slug" element={<OfferPage />} />
+        <Route path="/creative-lab" element={<CreativeLab />} />
+        <Route path="/content" element={<ToVideos />} />
+        <Route path="/work/*" element={<ToVideos />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <Footer />
       <Bar />
       <Scroll />
     </BrowserRouter>

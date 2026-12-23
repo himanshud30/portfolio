@@ -3,24 +3,22 @@
 React, TypeScript, Vite and Tailwind. Netlify builds it with `npm run build`.
 
 ```bash
-yarn && yarn dev
+npm install && npm run dev
 ```
 
 ## Where to change things
 
 | To change | Edit |
 | --- | --- |
-| WhatsApp number, email, call times, booking link, skills, clients | `src/data/site.ts` |
-| The five offers, prices and FAQ | `src/data/offers.ts` |
-| Case studies | `src/data/work.ts` |
-| A case study's cover drawing | `src/components/Cover.tsx` |
-| The clips and captions in the hero | the `shots` list in `src/components/Edit.tsx` |
+| WhatsApp number, email, Calendly and social links | `src/data/site.ts` |
+| Videos and collections | `src/data/videos.ts` |
+| Creative Lab weeks, facts and application email | `src/data/lab.ts` |
 
-Set `booking.externalUrl` in `src/data/site.ts` to a Cal.com, Calendly or Google
-appointment link and it replaces the built-in slot picker.
+A new video needs two stills named after its YouTube ID: `public/assets/videos/ID.webp`
+(800 × 450) and `public/assets/strip/ID.webp` (160 × 90).
 
 ## Links you can send
 
-- `/offers/audit`, `/offers/sprint`, `/offers/starter`, `/offers/growth`, `/offers/creators`
-- `/?offer=audit#book` opens the booking form with that offer chosen
-- `/book` goes straight to booking
+- `/?video=YOUTUBE_ID` opens a video
+- `/?series=brand#work` opens a collection
+- `/creative-lab` is the cohort page

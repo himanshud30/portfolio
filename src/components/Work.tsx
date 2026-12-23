@@ -1,125 +1,106 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { cases, background } from "../data/work";
-import { clip } from "../lib";
-import { Cover } from "./Cover";
+import { useSearchParams } from "react-router-dom";
+import { collections, frame, still, videoCount } from "../data/videos";
+import type { Video } from "../data/videos";
+import { clip, tones, useOpenVideo } from "../lib";
 
-const views = ["Gallery", "Table", "Timeline"] as const;
+const views = ["Gallery", "Board", "Table"] as const;
 type View = (typeof views)[number];
 
 export function Work() {
   const [view, setView] = useState<View>("Gallery");
+  const [params, set] = useSearchParams();
+  const open = useOpenVideo();
+  const n = Math.max(0, collections.findIndex((c) => c.id === params.get("series")));
+  const chosen = collections[n];
 
   return (
-    <section id="work" data-clip="Work" className="wrap py-20 md:py-28">
-      <h2 className="text-4xl md:text-5xl">Work</h2>
-      <p className="mt-4 max-w-[58ch] text-lg text-soft">
-        Six projects: a studio, a brand, a film, a channel, a set of explainers and a series of my own. Switch the view to see them the way I'd plan them or the way I'd cut them.
-      </p>
+    <section id="work" data-clip="Videos" className="wrap py-20 md:py-28">
+      <div className="grid items-end gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <h2 className="text-4xl md:text-6xl">Different formats.<br />Plenty of stories.</h2>
+        <p className="max-w-[52ch] text-lg text-soft">A catalogue of projects I’ve contributed to, grouped by subject and format. {collections.length} collections, {videoCount} videos.</p>
+      </div>
 
-      <div className="mt-8 flex gap-1 border-b border-rule" role="group" aria-label="Choose a view">
+      <div className="mt-10 flex gap-1 border-b border-rule" role="group" aria-label="Choose a view">
         {views.map((v) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={view === v}
-            onClick={() => setView(v)}
-            className={`-mb-px min-h-[44px] border-b-2 px-3 font-semibold transition-colors ${view === v ? "border-ink text-ink" : "border-transparent text-soft hover:text-ink"}`}
-          >
-            {v}
-          </button>
+          <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`-mb-px min-h-[44px] border-b-2 px-3 font-semibold transition-colors ${view === v ? "border-ink text-ink" : "border-transparent text-soft hover:text-ink"}`}>{v}</button>
         ))}
       </div>
 
-      <div className="mt-8">
-        {view === "Gallery" && <Gallery />}
-        {view === "Table" && <Table />}
-        {view === "Timeline" && <Timeline />}
-      </div>
+      {view === "Gallery" && (
+        <>
+          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Choose a collection">
+            {collections.map((c, i) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={i === n}
+                onClick={() => set((p) => { p.set("series", c.id); return p; }, { replace: true, state: { keepScroll: true } })}
+                className={`min-h-[44px] rounded-md px-3 font-semibold transition-colors ${i === n ? clip[tones[i]] : "bg-wash text-soft hover:text-ink"}`}
+              >
+                {c.title} <span className="num font-normal">{c.videos.length}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-5 text-lg text-soft">{chosen.description}</p>
+          <ul key={chosen.id} className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {chosen.videos.map((v, i) => (
+              <li key={v.id} className={i === 0 ? "sm:col-span-2 lg:row-span-2" : ""}><Card v={v} big={i === 0} onOpen={open} /></li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {view === "Board" && (
+        <div className="scroller -mx-5 mt-6 flex gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:px-0" tabIndex={0} role="region" aria-label="Videos by collection">
+          {collections.map((c, i) => (
+            <div key={c.id} className="w-[260px] shrink-0 rounded-lg bg-wash p-3">
+              <h3 className="flex items-center justify-between text-base"><span className={`tag ${clip[tones[i]]}`}>{c.title}</span><span className="num font-normal text-soft">{c.videos.length}</span></h3>
+              <ul className="mt-3 space-y-2">
+                {c.videos.map((v) => (
+                  <li key={v.id}>
+                    <button type="button" onClick={() => open(v.id)} className="w-full overflow-hidden rounded-md border border-rule bg-paper text-left transition-shadow hover:shadow-md">
+                      <img src={still(v.id)} alt="" width={800} height={450} loading="lazy" className="w-full" />
+                      <span className="block p-2.5 text-[0.95rem] font-semibold leading-snug">{v.title}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {view === "Table" && (
+        <table className="mt-4 w-full text-left">
+          <thead><tr className="border-b border-rule text-soft"><th className="py-2.5 font-normal">Video</th><th className="hidden py-2.5 font-normal md:table-cell">Collection</th><th className="py-2.5 text-right font-normal">Length</th></tr></thead>
+          <tbody>
+            {collections.flatMap((c, i) => c.videos.map((v) => (
+              <tr key={v.id} className="border-b border-rule hover:bg-wash">
+                <td className="py-2 pr-4">
+                  <button type="button" onClick={() => open(v.id)} className="flex items-center gap-3 text-left font-semibold leading-snug underline-offset-4 hover:underline">
+                    <img src={frame(v.id)} alt="" width={80} height={45} loading="lazy" className="w-16 shrink-0 rounded md:w-20" />{v.title}
+                  </button>
+                </td>
+                <td className="hidden py-2 pr-4 md:table-cell"><span className={`tag ${clip[tones[i]]}`}>{c.title}</span></td>
+                <td className="num py-2 text-right text-soft">{v.length}</td>
+              </tr>
+            )))}
+          </tbody>
+        </table>
+      )}
     </section>
   );
 }
 
-function Gallery() {
+function Card({ v, big, onOpen }: { v: Video; big: boolean; onOpen: (id: string) => void }) {
   return (
-    <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      {cases.map((c) => (
-        <li key={c.slug}>
-          <Link to={`/work/${c.slug}`} className="group block">
-            <Cover slug={c.slug} className="rounded-lg transition-transform duration-300 group-hover:-translate-y-1" />
-            <h3 className="mt-4 text-[1.3rem] underline-offset-4 group-hover:underline">{c.title}</h3>
-            <p className="mt-2 text-soft">{c.line}</p>
-            <p className="mt-3"><span className={`tag ${clip[c.tone]}`}>{c.type}</span></p>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Table() {
-  return (
-    <div className="scroller -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
-      <table className="w-full min-w-[760px] text-left">
-        <thead>
-          <tr className="border-b border-rule text-soft">
-            {["Project", "Client", "Type", "My role", "When"].map((h) => <th key={h} className="py-2.5 pr-5 font-normal">{h}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {cases.map((c) => (
-            <tr key={c.slug} className="border-b border-rule align-top hover:bg-wash">
-              <td className="py-3.5 pr-5"><Link to={`/work/${c.slug}`} className="link font-semibold">{c.title}</Link></td>
-              <td className="py-3.5 pr-5">{c.client}</td>
-              <td className="py-3.5 pr-5"><span className={`tag ${clip[c.tone]}`}>{c.type}</span></td>
-              <td className="py-3.5 pr-5">{c.role}</td>
-              <td className="whitespace-nowrap py-3.5">{c.year}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-const FROM = 2019.5;
-const TO = 2027;
-const pos = ([a, b]: [number, number]) => ({ left: `${((a - FROM) / (TO - FROM)) * 100}%`, width: `${((b - a) / (TO - FROM)) * 100}%` });
-
-function Timeline() {
-  const rows = [...cases].sort((a, b) => a.span[0] - b.span[0]);
-  return (
-    <div className="scroller overflow-x-auto rounded-lg border border-groove bg-panel text-chalk">
-      <div className="min-w-[820px] px-4 pb-5">
-        <div className="num relative h-10 border-b border-groove text-[0.95rem] text-dim">
-          {[2020, 2021, 2022, 2023, 2024, 2025, 2026].map((y) => (
-            <span key={y} className="absolute top-2 border-l border-groove pl-2" style={{ left: pos([y, y]).left }}>{y}</span>
-          ))}
-        </div>
-        <div className="relative mt-3 h-11">
-          {background.map((b) => (
-            <span key={b.label} style={pos(b.span)} className="absolute inset-y-0 flex items-center overflow-hidden rounded-[3px] border-r-2 border-panel bg-groove px-3 font-semibold text-chalk">
-              <span className="truncate">{b.label}</span>
-            </span>
-          ))}
-        </div>
-        {rows.map((c) => {
-          // Clips that are too short for their name carry it on the left.
-          const short = c.span[1] - c.span[0] < 2.5;
-          return (
-            <Link key={c.slug} to={`/work/${c.slug}`} className="group relative mt-1.5 block h-11">
-              <span style={pos(c.span)} className={`absolute inset-y-0 flex items-center rounded-[3px] px-3 font-semibold group-hover:brightness-110 ${clip[c.tone]}`}>
-                {!short && <span className="truncate">{c.title}</span>}
-              </span>
-              {short && (
-                <span className="absolute inset-y-0 flex items-center pr-3 font-semibold underline-offset-4 group-hover:underline" style={{ right: `${100 - parseFloat(pos(c.span).left)}%` }}>
-                  {c.title}
-                </span>
-              )}
-            </Link>
-          );
-        })}
-      </div>
-    </div>
+    <button type="button" onClick={() => onOpen(v.id)} className="group block w-full text-left">
+      <span className="relative block overflow-hidden rounded-lg bg-wash">
+        <img src={still(v.id)} alt="" width={800} height={450} loading="lazy" className="w-full transition-transform duration-500 group-hover:scale-[1.03]" />
+        <span className="tc absolute bottom-2.5 right-2.5 rounded bg-desk/90 px-1.5 text-[0.9rem] leading-6 text-chalk">{v.length}</span>
+      </span>
+      <span className={`mt-3 block font-semibold leading-snug tracking-[-0.01em] underline-offset-4 group-hover:underline ${big ? "text-2xl" : "text-lg"}`}>{v.title}</span>
+    </button>
   );
 }

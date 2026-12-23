@@ -18,15 +18,13 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1120px] px-5 md:px-8; }
+  .wrap-wide { @apply mx-auto w-full max-w-[1320px] px-5 md:px-8; }
   .btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md px-5 font-semibold leading-tight transition-colors; }
   .btn-play { @apply bg-play text-white hover:bg-[#1455b8]; }
-  .btn-quiet { @apply border border-rule bg-paper text-ink hover:bg-wash; }
   .btn-dark { @apply border border-groove bg-panel text-chalk hover:bg-groove; }
-  .link { @apply underline decoration-rule decoration-2 underline-offset-4 transition-colors hover:decoration-play; }
   .tag { @apply inline-block whitespace-nowrap rounded px-1.5 text-[0.9rem] leading-6; }
   .num { font-variant-numeric: lining-nums; }
   .tc { font-variant-numeric: tabular-nums; }
-  .field { @apply w-full rounded-md border border-rule bg-paper px-3 py-2.5 text-ink placeholder:text-[#757b85] focus:border-play focus:outline-none focus:ring-2 focus:ring-play/25; }
 }
 
 /* Side peek */
@@ -37,10 +35,6 @@ dialog.peek {
 dialog.peek[open] { animation: peek 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
 dialog.peek::backdrop { background: rgb(15 17 20 / 0.45); }
 @keyframes peek { from { transform: translateX(48px); opacity: 0; } }
-
-/* Covers size everything from their own width, so one drawing works at any scale */
-.cover { container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: 16 / 10; line-height: 1; }
-.cover > * { position: absolute; }
 
 .scroller { scrollbar-width: thin; scrollbar-color: theme("colors.rule") transparent; }
 

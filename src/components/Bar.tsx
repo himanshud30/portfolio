@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { whatsappLink } from "../data/site";
-import type { Tone } from "../data/site";
-import { clip } from "../lib";
+import { site, whatsapp } from "../data/site";
+import { clip, tones } from "../lib";
 import { WhatsAppIcon } from "./WhatsApp";
 
 type Part = { id: string; label: string; size: number };
-const tones: Tone[] = ["blue", "mango", "teal", "violet", "rose", "saffron"];
 
 /**
  * The page as a sequence. Every element with `data-clip` becomes a clip as long
@@ -15,7 +13,7 @@ const tones: Tone[] = ["blue", "mango", "teal", "violet", "rose", "saffron"];
 export function Bar() {
   const { pathname } = useLocation();
   const [parts, setParts] = useState<Part[]>([]);
-  const [hidden, setHidden] = useState(pathname === "/");
+  const [hidden, setHidden] = useState(true);
   const head = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -24,7 +22,7 @@ export function Bar() {
     const place = () => {
       const p = (window.scrollY + window.innerHeight * 0.4 - top) / (end - top);
       if (head.current) head.current.style.left = `${Math.min(1, Math.max(0, p)) * 100}%`;
-      setHidden(pathname === "/" && window.scrollY + window.innerHeight * 0.6 < top);
+      setHidden(window.scrollY + window.innerHeight * 0.6 < top);
     };
     const measure = () => {
       const els = [...document.querySelectorAll<HTMLElement>("[data-clip]")];
@@ -69,16 +67,16 @@ export function Bar() {
               </a>
             ))}
           </div>
-          {!parts.length && <Link to="/#offers" className="inline-block py-2 text-dim hover:text-chalk">All five offers</Link>}
+          {!parts.length && <Link to="/#work" className="inline-block py-2 text-dim hover:text-chalk">All videos</Link>}
           <span ref={head} hidden={!parts.length} className="pointer-events-none absolute -bottom-1 -top-1 left-0 w-[2px] -translate-x-1/2 bg-playlit">
             <span className="absolute -left-[4px] -top-0.5 h-2.5 w-[10px] rounded-b-[5px] rounded-t-[1px] bg-playlit" />
           </span>
         </nav>
-        <a href={whatsappLink("Hi Himanshu, I found you through your website.")} target="_blank" rel="noreferrer" className="btn btn-dark min-h-[44px] shrink-0 px-3" aria-label="Message on WhatsApp">
+        <a href={whatsapp} target="_blank" rel="noreferrer" className="btn btn-dark min-h-[44px] shrink-0 px-3" aria-label="Message on WhatsApp">
           <WhatsAppIcon />
           <span className="hidden lg:inline">WhatsApp</span>
         </a>
-        <Link to="/#book" className="btn btn-play min-h-[44px] shrink-0 whitespace-nowrap px-4">Book a call</Link>
+        <a href={site.calendly} target="_blank" rel="noreferrer" className="btn btn-play min-h-[44px] shrink-0 whitespace-nowrap px-4">Book a call</a>
       </div>
     </div>
   );

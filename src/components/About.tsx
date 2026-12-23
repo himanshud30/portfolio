@@ -1,59 +1,46 @@
-import { clients, experience, skills } from "../data/site";
-import { clip } from "../lib";
+import { useEffect, useRef } from "react";
 
-const numbers: [string, string][] = [
-  ["6+ years", "making content for brands, startups and creators"],
-  ["50M+ views", "across YouTube, Instagram and campaigns"],
-  ["40+ clients", "from funded startups to creators"],
-  ["₹70L+ a year", "in revenue at TLR Studios, which I co-founded"],
+const lists: [string, string[]][] = [
+  ["What matters to me", ["A clear brief", "Care in the details", "Honest feedback"]],
+  ["What I bring", ["YouTube and long-form video", "Script and story development", "Creative direction", "Production planning", "Team coordination"]],
 ];
 
 export function About() {
-  return (
-    <section id="about" data-clip="About" className="wrap py-20 md:py-28">
-      <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-        <div>
-          <h2 className="text-4xl md:text-5xl">Hi, I'm Himanshu.</h2>
-          <div className="mt-6 max-w-[60ch] space-y-4 text-lg">
-            <p>I studied computer science in Jodhpur, organised a 24-hour hackathon for 300+ people, and then moved into video. I've been making content for a living since 2019.</p>
-            <p>I've run a studio, led teams, and worked inside a brand. That's why I care about both halves of the job: the document where an idea gets clear, and the timeline where it either holds up or doesn't.</p>
-            <p>Most of my work now is with consumer brands and founders who have something good to say and need a steady way to say it.</p>
-          </div>
-          <dl className="mt-10 border-t border-rule">
-            {numbers.map(([k, v]) => (
-              <div key={k} className="grid gap-x-4 border-b border-rule py-3.5 sm:grid-cols-[10rem_1fr]">
-                <dt className="num font-semibold">{k}</dt><dd className="text-soft">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <img src="/assets/desk.webp" width={1300} height={1032} loading="lazy" alt="Himanshu writing in a notebook, with a script open on one screen and Premiere Pro on the other" className="h-full max-h-[640px] w-full rounded-lg object-cover object-left" />
-      </div>
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const el = video.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) void el.play().catch(() => {}); else el.pause(); });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-      <div className="mt-16 grid gap-14 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h3 className="text-2xl">Where I've worked</h3>
-          <ul className="mt-5 border-t border-rule">
-            {experience.map((e) => (
-              <li key={e.what} className="grid gap-x-4 border-b border-rule py-3.5 sm:grid-cols-[8.5rem_1fr]">
-                <span className="num text-soft">{e.when}</span>
-                <span><span className="font-semibold">{e.what}</span><span className="block text-soft">{e.role}</span></span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 className="text-2xl">What I'm good at</h3>
-          <dl className="mt-5 border-t border-rule">
-            {skills.map((s) => (
-              <div key={s.group} className="grid gap-x-4 gap-y-2 border-b border-rule py-3.5 sm:grid-cols-[4.5rem_1fr]">
-                <dt className="text-soft">{s.group}</dt>
-                <dd className="flex flex-wrap gap-1.5">{s.items.map((i) => <span key={i} className={`tag ${clip[s.tone]}`}>{i}</span>)}</dd>
+  return (
+    <section id="about" data-clip="About" className="border-t border-rule bg-wash">
+      <div className="wrap py-20 md:py-28">
+        <h2 className="text-4xl md:text-6xl">The person<br />behind the work.</h2>
+        <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div className="max-w-[58ch] space-y-4 text-lg md:text-xl md:leading-relaxed">
+            <p>I’m Himanshu, a creative strategist, content creator, and co-founder of TLR Studios. I’ve spent seven years working across storytelling and video.</p>
+            <p>I like getting close to a subject, finding the story, and working out how to tell it on screen. Here, I keep a record of the projects I’ve contributed to and make space for my own creative work.</p>
+            <p>I share my own content on Instagram and YouTube. For content strategy and production services, my agency, TLR Studios, brings the team and the process together.</p>
+          </div>
+          <div className="grid content-start gap-8 sm:grid-cols-2">
+            {lists.map(([title, items]) => (
+              <div key={title}>
+                <h3 className="text-lg">{title}</h3>
+                <ul className="mt-3 border-t border-rule">{items.map((i) => <li key={i} className="border-b border-rule py-2.5">{i}</li>)}</ul>
               </div>
             ))}
-          </dl>
-          <h3 className="mt-12 text-2xl">Who I've made things for</h3>
-          <p className="mt-4 text-lg leading-relaxed">{clients.join(", ")}.</p>
+          </div>
+        </div>
+      </div>
+      <div className="relative overflow-hidden bg-black text-chalk">
+        <video ref={video} src="/assets/himanshuvideo.mp4" poster="/assets/himanshuvideo.jpg" muted loop playsInline preload="none" aria-label="Himanshu editing at night at a desk with two screens" className="aspect-video w-full object-cover md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[68%]" />
+        <div className="absolute inset-y-0 left-[32%] hidden w-1/4 bg-gradient-to-r from-black to-transparent md:block" />
+        <div className="wrap relative flex flex-col justify-center py-12 md:min-h-[600px]">
+          <h2 className="max-w-[13ch] text-4xl md:text-5xl">Strategy is my work. Creating is part of who I am.</h2>
+          <p className="mt-6 max-w-[38ch] text-lg text-dim">My work takes me across ideas, scripts, shoots, and edits. Alongside the projects I work on with others, I create and share content of my own. This site brings those parts of my work together.</p>
         </div>
       </div>
     </section>
