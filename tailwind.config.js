@@ -4,28 +4,42 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "#0a0a0a", // Near black
-        surface: "#121212", // Slightly lighter for cards
-        primary: "#ffffff",
-        secondary: "#a1a1aa", // Neutral gray for secondary text
-        accent: "#D4AF37", // Gold
-        "accent-dim": "rgba(212, 175, 55, 0.1)",
+        // The document side (planning)
+        paper: "#ffffff",
+        wash: "#f6f7f8",
+        rule: "#e3e5e8",
+        ink: "#23262b",
+        soft: "#5f656e",
+        // The edit side (finishing)
+        desk: "#17181b",
+        panel: "#212327",
+        groove: "#34373d",
+        chalk: "#eceef1",
+        dim: "#a2a8b2",
+        stage: "#a9c2fa",
+        // The playhead
+        play: "#1a66d9",
+        playlit: "#4c9bff",
+        // Clip labels
+        blue: "#3f6fd8",
+        mango: "#e9a23b",
+        teal: "#2f9e8f",
+        violet: "#7a62cf",
+        rose: "#d5607f",
+        saffron: "#dc6b2f",
+      },
+      fontSize: {
+        "2xl": ["1.5rem", "1.22"],
+        "3xl": ["1.875rem", "1.16"],
+        "4xl": ["2.35rem", "1.1"],
+        "5xl": ["3.1rem", "1.06"],
+        "6xl": ["3.9rem", "1.02"],
+        "7xl": ["4.9rem", "1"],
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        display: ["Inter", "sans-serif"], // Could swap for a more display-heavy font if imported
-      },
-      animation: {
-        "fade-in": "fadeIn 0.5s ease-out forwards",
-      },
-      keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0", transform: "translateY(10px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
+        sans: ['"Schibsted Grotesk Variable"', '"Tiro Devanagari Hindi"', "system-ui", "sans-serif"],
       },
     },
   },
   plugins: [],
 };
-
