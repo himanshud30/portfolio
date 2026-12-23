@@ -15,7 +15,8 @@ function Scroll() {
   useEffect(() => {
     if (keep) return;
     if (hash) {
-      const go = (behavior: ScrollBehavior) => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior });
+      // Braces matter: newer Chrome returns a promise here, and React would try to call it as a cleanup.
+      const go = (behavior: ScrollBehavior) => { document.getElementById(hash.slice(1))?.scrollIntoView({ behavior }); };
       if (document.fonts.status === "loaded") return go("auto");
       // First load: the page changes height when the fonts arrive, so aim again.
       let live = true;
