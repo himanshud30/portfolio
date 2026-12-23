@@ -18,8 +18,6 @@ export type Case = {
   offerLine: string;
 };
 
-const search = (q: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
-
 export const cases: Case[] = [
   {
     slug: "startup-stories",
@@ -30,9 +28,9 @@ export const cases: Case[] = [
     year: "2023 to 2025",
     span: [2023.9, 2025.4],
     tone: "mango",
-    line: "Case studies and founder interviews about Indian startups. The one on Dunzo passed 480K views.",
+    line: "Case studies and founder interviews about Indian startups. The one on Dunzo passed 540K views.",
     facts: [
-      ["Most watched", "The Decline of Dunzo, 480K views"],
+      ["Most watched", "The Decline of Dunzo, 540K views"],
       ["Formats", "Case study, founder interview, campus visit"],
       ["Lengths", "8 minutes to an hour"],
     ],
@@ -42,15 +40,15 @@ export const cases: Case[] = [
       { title: "Three formats, one audience", list: [
         "Case studies of 8 to 10 minutes, for a story people have half heard",
         "Founder interviews of 30 to 60 minutes, for people who want the detail",
-        "A day on campus at Scaler School of Business, for a claim you have to see to judge",
+        "A day on campus at Scaler School of Business, on the IMS CAT Prep channel, for a claim you have to see to judge",
       ] },
       { title: "How it shapes my work now", body: ["In a strategy sprint, hooks come before scripts for the same reason. If the question isn't worth asking, a better script won't save the video."] },
     ],
     watch: [
-      { title: "The Decline of Dunzo!... What Happened?", meta: "480K views, 7:59", url: search("The Decline of Dunzo What Happened Startup Case Study Backstage with Millionaires") },
-      { title: "The TRUTH About Ola Electric", meta: "73K views, 9:33", url: search("The TRUTH About Ola Electric Startup Case Study Backstage with Millionaires") },
-      { title: "How FanCode Is Changing Sports Consumption in India", meta: "12K views, 59:30", url: search("How FanCode Is Changing Sports Consumption in India Backstage with Millionaires") },
-      { title: "I Spent a Day at Scaler School of Business", meta: "3.5K views, 26:44", url: search("I Spent a Day at Scaler School of Business and Found Out The TRUTH") },
+      { title: "The Decline of Dunzo!... What Happened?", meta: "540K views, 7:59", url: "https://www.youtube.com/watch?v=4vOrJewXBQ8" },
+      { title: "The TRUTH About Ola Electric", meta: "73K views, 9:33", url: "https://www.youtube.com/watch?v=rEOx2SDIv7c" },
+      { title: "How FanCode Is Changing Sports Consumption in India", meta: "13K views, 59:39", url: "https://www.youtube.com/watch?v=Qq4wWHlgncw" },
+      { title: "I Spent a Day at Scaler School of Business", meta: "On IMS CAT Prep, 4.8K views, 26:44", url: "https://www.youtube.com/watch?v=Ac7r4zkCuyk" },
     ],
     offer: "sprint",
     offerLine: "Want a series built around the questions your customers ask?",
