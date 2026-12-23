@@ -4,6 +4,7 @@ import { Bar } from "./components/Bar";
 import { CreativeLab } from "./pages/CreativeLab";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
+import { OfferPage } from "./pages/OfferPage";
 
 /** Goes to the #section in the URL, or to the top of a new page. */
 function Scroll() {
@@ -39,6 +40,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/creative-lab" element={<CreativeLab />} />
+        <Route path="/offers" element={<Navigate to="/#offers" replace />} />
+        <Route path="/offers/:slug" element={<OfferPage />} />
         <Route path="/content" element={<ToVideos />} />
         <Route path="/work/*" element={<ToVideos />} />
         <Route path="*" element={<NotFound />} />

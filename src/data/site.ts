@@ -12,7 +12,8 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/himanshudadhich30/",
 } as const;
 
-export const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Himanshu, I found you through your website.")}`;
+export const whatsappLink = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+export const whatsapp = whatsappLink("Hi Himanshu, I found you through your website.");
 
 /** Named after the clip label colours in an edit. */
 export type Tone = "blue" | "mango" | "teal" | "violet" | "rose" | "saffron";

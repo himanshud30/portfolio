@@ -21,7 +21,9 @@
   .wrap-wide { @apply mx-auto w-full max-w-[1320px] px-5 md:px-8; }
   .btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md px-5 font-semibold leading-tight transition-colors; }
   .btn-play { @apply bg-play text-white hover:bg-[#1455b8]; }
+  .btn-quiet { @apply border border-rule bg-paper text-ink hover:bg-wash; }
   .btn-dark { @apply border border-groove bg-panel text-chalk hover:bg-groove; }
+  .link { @apply underline decoration-2 underline-offset-4; }
   .tag { @apply inline-block whitespace-nowrap rounded px-1.5 text-[0.9rem] leading-6; }
   .num { font-variant-numeric: lining-nums; }
   .tc { font-variant-numeric: tabular-nums; }

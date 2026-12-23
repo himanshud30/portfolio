@@ -12,6 +12,7 @@ npm install && npm run dev
 | --- | --- |
 | WhatsApp number, email, Calendly and social links | `src/data/site.ts` |
 | Videos and collections | `src/data/videos.ts` |
+| The five offers, prices and FAQ | `src/data/offers.ts` |
 | Creative Lab weeks, facts and application email | `src/data/lab.ts` |
 
 A new video needs two stills named after its YouTube ID: `public/assets/videos/ID.webp`
@@ -21,4 +22,5 @@ A new video needs two stills named after its YouTube ID: `public/assets/videos/I
 
 - `/?video=YOUTUBE_ID` opens a video
 - `/?series=brand#work` opens a collection
+- `/offers/audit`, `/offers/sprint`, `/offers/starter`, `/offers/growth`, `/offers/creators`
 - `/creative-lab` is the cohort page

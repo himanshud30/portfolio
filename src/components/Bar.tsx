@@ -67,7 +67,7 @@ export function Bar() {
               </a>
             ))}
           </div>
-          {!parts.length && <Link to="/#work" className="inline-block py-2 text-dim hover:text-chalk">All videos</Link>}
+          {!parts.length && <Link to={pathname.startsWith("/offers") ? "/#offers" : "/#work"} className="inline-block py-2 text-dim hover:text-chalk">{pathname.startsWith("/offers") ? "All five offers" : "All videos"}</Link>}
           <span ref={head} hidden={!parts.length} className="pointer-events-none absolute -bottom-1 -top-1 left-0 w-[2px] -translate-x-1/2 bg-playlit">
             <span className="absolute -left-[4px] -top-0.5 h-2.5 w-[10px] rounded-b-[5px] rounded-t-[1px] bg-playlit" />
           </span>

@@ -1,6 +1,7 @@
 import { About } from "../components/About";
 import { Edit } from "../components/Edit";
 import { Header } from "../components/Frame";
+import { Offers } from "../components/Offers";
 import { Player } from "../components/Player";
 import { Channels, Contact, Lab, Studio } from "../components/Sections";
 import { WhatsAppIcon } from "../components/WhatsApp";
@@ -30,6 +31,7 @@ export function Home() {
           />
         </div>
         <Work />
+        <Offers />
         <About />
         <Lab />
         <Studio />
